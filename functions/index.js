@@ -1,4 +1,4 @@
-// functions/index.js (v8.0 - '한마디' 기능이 포함된 전체 코드)
+// functions/index.js (v11.0 - 시즌2: 모델 필드 추가)
 const { onCall } = require("firebase-functions/v2/https");
 const { onSchedule } = require("firebase-functions/v2/scheduler");
 const { initializeApp } = require("firebase-admin/app");
@@ -48,12 +48,19 @@ const generateRandomNickname = () => {
     return `${adjectives[Math.floor(Math.random() * adjectives.length)]} 펠시`;
 };
 
-// [수정] '한마디' 텍스트를 받도록 addVote 함수 변경
+// [수정] 'model' 필드를 추가로 받음
 exports.addVote = onCall(async (request) => {
-    const vote = request.data.vote;
-    const text = request.data.text; // [추가] 클라이언트가 보낸 '한마디' 텍스트를 받음
+    const vote = request.data.vote;      // 'yay' or 'nay'
+    const model = request.data.model;    // 'jaem25', 'bjaem25', 'jaem3', 'bjaem3'
+    const text = request.data.text;      // 한마디
 
-    if (!['yay', 'nay'].includes(vote)) { throw new Error('Invalid vote type'); }
+    if (!['yay', 'nay'].includes(vote)) { 
+        throw new Error('Invalid vote type'); 
+    }
+    
+    if (!['jaem25', 'bjaem25', 'jaem3', 'bjaem3'].includes(model)) {
+        throw new Error('Invalid model type');
+    }
     
     const now = new Date(new Date().getTime() + 9 * 60 * 60 * 1000);
     const hour = now.getUTCHours();
@@ -67,8 +74,14 @@ exports.addVote = onCall(async (request) => {
     const voteRef = db.collection('votes').doc('today');
     const nickname = generateRandomNickname();
     
-    // [수정] newLog 객체에 'text' 필드를 추가해서 저장
-    const newLog = { nickname, vote, timestamp: new Date(), text: text };
+    // [수정] 'model' 필드를 로그에 추가
+    const newLog = { 
+        nickname, 
+        vote, 
+        model,        // [추가]
+        text, 
+        timestamp: new Date() 
+    };
 
     await db.runTransaction(async (transaction) => {
         const doc = await transaction.get(voteRef);
@@ -116,7 +129,7 @@ exports.resetVotesScheduled = onSchedule({schedule: '0 0 * * *', timeZone: 'Asia
 });
 
 exports.resetVotesAdmin = onCall(async (request) => {
-    const ADMIN_PASSWORD = "burnout"; // 이 부분은 네 비밀번호로!
+    const ADMIN_PASSWORD = "burnout";
     if (request.data.password !== ADMIN_PASSWORD) {
         throw new Error('비밀번호가 올바르지 않습니다.');
     }

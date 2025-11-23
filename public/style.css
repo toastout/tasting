@@ -1,4 +1,4 @@
-/* public/style.css (v9.0 - '변경안 (2)' 디자인 적용) */
+/* public/style.css (v11.0 - 시즌2: 상태 우선 + 토글) */
 @font-face {
     font-family: 'Ridibatang';
     src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_twelve@1.0/RIDIBatang.woff') format('woff');
@@ -30,38 +30,28 @@ body {
     max-width: 500px;
     text-align: center;
 }
-h1 { font-size: 1.8rem; }
-.vote-section button {
-    font-size: 3rem;
-    background: none;
-    border: 2px solid transparent;
-    border-radius: 50%;
-    cursor: pointer;
-    margin: 0 1rem;
-    transition: transform 0.2s, border-color 0.2s;
-}
-.vote-section button:hover {
-    transform: scale(1.1);
-    border-color: #ddd;
-}
-.results-section {
-    margin-top: 2rem;
-    font-size: 1.2rem;
-}
-.log-section {
-    margin-top: 2rem;
-    text-align: left;
-    max-height: 200px;
-    overflow-y: auto;
-    border-top: 1px solid #eee;
-    padding-top: 1rem;
-}
-#log-list {
-    list-style-type: none;
-    padding: 0;
-    color: #606770;
+
+h1 { 
+    font-size: 1.8rem; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
 }
 
+/* 시즌 뱃지 */
+.season-badge {
+    font-size: 0.75rem;
+    background: linear-gradient(135deg, #a8b5ff 0%, #c9b3ff 100%);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 15px;
+    font-weight: 600;
+    box-shadow: 0 2px 5px rgba(168, 181, 255, 0.3);
+}
+
+/* 헤더 버튼 */
 .header {
     position: absolute;
     top: 20px;
@@ -87,63 +77,188 @@ h1 { font-size: 1.8rem; }
 .header button:hover {
     transform: scale(1.1);
 }
-.bigger-emoji {
-    transform: scale(1.2);
-    border-color: #ffd700 !important; 
+
+/* 1단계: 상태 선택 (큰 버튼) */
+.status-section {
+    margin: 2rem 0;
 }
-.analysis-section {
+
+.status-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.status-btn {
+    background-color: white;
+    border: 3px solid #e1e4e8;
+    border-radius: 20px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+    border-color: #a8b5ff;
+}
+
+.status-btn.selected {
+    background-color: #eef1ff;
+    border-color: #a8b5ff;
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(168, 181, 255, 0.3);
+}
+
+.status-label {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #555;
+    padding: 4px 10px;
+    background-color: #e9ecef;
+    border-radius: 8px;
+}
+
+.status-emoji {
+    font-size: 3rem;
+}
+
+/* 2단계: 모델 선택 */
+.model-section {
+    margin: 2rem 0;
+}
+
+.selected-status-text {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    color: #666;
+}
+
+.selected-status-text strong {
+    color: #5865f2;
+    font-weight: bold;
+}
+
+.model-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.model-btn {
+    background-color: #f5f7fa;
+    border: 2px solid #e1e4e8;
+    border-radius: 12px;
+    padding: 18px 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-family: 'Ridibatang', serif;
+    color: #555;
+}
+
+.model-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    border-color: #a8b5ff;
+    background-color: #fafbfc;
+}
+
+.model-btn.selected {
+    background-color: #eef1ff;
+    color: #5865f2;
+    border-color: #a8b5ff;
+    transform: scale(1.03);
+    box-shadow: 0 3px 8px rgba(168, 181, 255, 0.3);
+}
+
+.back-btn {
+    margin-top: 1rem;
+    background-color: #f5f7fa;
+    border: 1px solid #e1e4e8;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    font-family: 'Ridibatang', serif;
+    transition: background-color 0.2s;
+    color: #555;
+}
+
+.back-btn:hover {
+    background-color: #eaedf1;
+}
+
+/* 투표 기록 */
+.log-section {
     margin-top: 2rem;
+    text-align: left;
+    max-height: 200px;
+    overflow-y: auto;
     border-top: 1px solid #eee;
     padding-top: 1rem;
-    text-align: left;
 }
-.period-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr); 
-    gap: 10px;
+
+#log-list {
+    list-style-type: none;
+    padding: 0;
+    color: #606770;
 }
-.period-item {
-    background-color: #f9f9f9;
-    padding: 10px;
-    border-radius: 8px;
+
+#log-list li {
+    padding: 0.5rem 0.2rem;
+    line-height: 1.5;
+    border-bottom: 1px solid #f0f0f0;
+    list-style: none;
+}
+
+#log-list li:last-child {
+    border-bottom: none;
+}
+
+.log-message {
+    display: block;
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.log-message-quote {
+    color: #bbb;
+    font-weight: normal;
+}
+
+.log-message-text {
+    background-color: #fffbe6;
+    color: #4B4B4B;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.log-meta {
+    display: block;
     font-size: 0.9rem;
+    color: #777;
+    margin-top: 5px;
 }
-body.dark .period-item {
-    background-color: #333;
-}
-.period-title {
+
+/* 모델 태그 */
+.log-model {
+    display: inline-block;
+    background-color: #eef1ff;
+    color: #5865f2;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.8rem;
     font-weight: bold;
-    margin-bottom: 5px;
+    margin-left: 5px;
 }
-.vote-section {
-    display: flex;
-    justify-content: center; 
-    align-items: flex-end;   
-    gap: 2rem;               
-    margin-top: 2rem;        
-}
-.vote-item {
-    display: flex;
-    flex-direction: column;  
-    align-items: center;     
-}
-.button-label {
-    font-size: 1rem;         
-    font-weight: 600;        
-    color: #555;             
-    margin: 0 0 10px 0;      
-    padding: 6px 12px;       
-    background-color: #e9ecef; 
-    border-radius: 10px;     
-}
-.highlighted-result {
-    background-color: #fffbe6; 
-    border-radius: 8px;
-    transform: scale(1.05); 
-    transition: all 0.3s ease; 
-    padding: 5px 0;
-    margin: 5px 0;
-}
+
 .log-date-header {
     font-weight: bold;
     font-size: 1rem;
@@ -156,44 +271,113 @@ body.dark .period-item {
     list-style: none; 
 }
 
-/* --- [v9.0 디자인 수정] --- */
-
-/* [수정] 로그 리스트 각 항목 스타일 */
-#log-list li {
-    padding: 0.5rem 0.2rem;
-    line-height: 1.5;
-    border-bottom: 1px solid #f0f0f0;
-    list-style: none;
-}
-#log-list li:last-child {
-    border-bottom: none; /* 마지막 항목 구분선 제거 */
+/* 결과 섹션 */
+.results-section {
+    margin-top: 2rem;
+    border-top: 1px solid #eee;
+    padding-top: 1rem;
 }
 
-/* [추가] '한마디' 메시지 (첫 줄) */
-.log-message {
-    display: block;
-    font-size: 1.05rem; /* 폰트 살짝 크게 */
-    font-weight: 600;
+.results-section h2 {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
 }
 
-/* [추가] '한마디'의 인용 부호 (연한 색) */
-.log-message-quote {
-    color: #bbb; /* 연한 회색 */
-    font-weight: normal;
+.model-result-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
 }
 
-/* [추가] '한마디'의 실제 텍스트 (하이라이트) */
-.log-message-text {
-    background-color: #fffbe6; /* 하이라이트 배경색 */
-    color: #4B4B4B;
-    padding: 2px 6px;
-    border-radius: 4px;
+.model-result-item {
+    background-color: #f9f9f9;
+    padding: 15px 10px;
+    border-radius: 10px;
+    border: 1px solid #eee;
+    transition: all 0.3s ease;
 }
 
-/* [추가] 메타 정보 (두 번째 줄) */
-.log-meta {
-    display: block;
+.model-result-item.highlighted {
+    background-color: #fffbe6; 
+    border-color: #ffd700;
+    transform: scale(1.03);
+}
+
+.model-result-title {
+    font-weight: bold;
+    font-size: 1rem;
+    margin-bottom: 8px;
+    color: #5865f2;
+}
+
+.model-result-counts {
+    font-size: 0.95rem;
+    color: #555;
+}
+
+/* 시간대별 분석 (토글) */
+.analysis-section {
+    margin-top: 2rem;
+    border-top: 1px solid #eee;
+    padding-top: 1rem;
+}
+
+.toggle-btn {
+    width: 100%;
+    background-color: #f9f9f9;
+    border: 1px solid #e1e4e8;
+    border-radius: 8px;
+    padding: 15px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: 'Ridibatang', serif;
+    color: #555;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.2s;
+}
+
+.toggle-btn:hover {
+    background-color: #f0f0f0;
+}
+
+#time-toggle-icon {
+    transition: transform 0.3s ease;
+}
+
+.toggle-btn.active #time-toggle-icon {
+    transform: rotate(180deg);
+}
+
+.toggle-content {
+    margin-top: 1rem;
+    padding: 1rem;
+    background-color: #fafafa;
+    border-radius: 8px;
+}
+
+.period-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 10px;
+}
+
+.period-item {
+    background-color: white;
+    padding: 12px;
+    border-radius: 8px;
     font-size: 0.9rem;
-    color: #777; /* 메타 정보 텍스트 색 */
-    margin-top: 5px; /* '한마디'와의 간격 */
+    border: 1px solid #eee;
+}
+
+.period-title {
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #555;
+}
+
+.period-counts {
+    color: #777;
 }

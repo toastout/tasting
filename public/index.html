@@ -17,48 +17,103 @@
         <button id="admin-reset-btn" title="초기화">🫠</button>
     </div>
     <div class="container">
-        <h1>오늘의 상태는?</h1>
+        <h1>오늘의 상태는? <span class="season-badge">Season 2</span></h1>
         <p>매일 자정(KST)에 초기화됩니다.</p>
-        <div class="vote-section">
-            <div class="vote-item">
-                <p class="button-label">달릴 때</p>
-                <button id="vote-yay">🥳⚡️</button>
-            </div>
-            <div class="vote-item">
-                <p class="button-label">zZz</p>
-                <button id="vote-nay">🧱🥱</button>
+        
+        <!-- 1단계: 상태 선택 (달릴 때 / zZz) -->
+        <div id="status-selection" class="status-section">
+            <div class="status-buttons">
+                <button class="status-btn" data-status="yay">
+                    <span class="status-label">달릴 때</span>
+                    <span class="status-emoji">🥳⚡️</span>
+                </button>
+                <button class="status-btn" data-status="nay">
+                    <span class="status-label">zZz</span>
+                    <span class="status-emoji">🧱🥱</span>
+                </button>
             </div>
         </div>
 
-<div class="results-section">
-            <h2>결과</h2>
-            <p id="yay-result">🥳⚡️: <span id="yay-count">0</span></p>
-            <p id="nay-result">🧱🥱: <span id="nay-count">0</span></p>
+        <!-- 2단계: 모델 선택 (상태 선택 후 나타남) -->
+        <div id="model-selection" class="model-section" style="display: none;">
+            <p class="selected-status-text">선택: <strong id="selected-status-name"></strong></p>
+            <div class="model-grid">
+                <button class="model-btn" data-model="jaem25" title="Google Cloud Gemini Pro 2.5">
+                    일잼 2.5
+                </button>
+                <button class="model-btn" data-model="bjaem25" title="Google Cloud Gemini Pro 2.5 Vertex">
+                    버잼 2.5
+                </button>
+                <button class="model-btn" data-model="jaem3" title="Google Cloud Gemini Pro 3.0 Pro Preview">
+                    일잼 3
+                </button>
+                <button class="model-btn" data-model="bjaem3" title="Google Cloud Gemini Pro 3.0 Pro Preview Vertex">
+                    버잼 3
+                </button>
+            </div>
+            <button id="back-to-status" class="back-btn">← 다시 선택</button>
         </div>
 
+        <!-- 투표 기록 (순서 변경: 위로) -->
         <div class="log-section">
             <h3>투표 기록</h3>
             <ul id="log-list"></ul>
         </div>
 
+        <!-- 결과 (모델별) -->
+        <div class="results-section">
+            <h2>결과</h2>
+            <div class="model-result-grid">
+                <div class="model-result-item" id="jaem25-result">
+                    <div class="model-result-title">일잼 2.5</div>
+                    <div class="model-result-counts">
+                        🥳⚡️ <span id="jaem25-yay">0</span> / 🧱🥱 <span id="jaem25-nay">0</span>
+                    </div>
+                </div>
+                <div class="model-result-item" id="bjaem25-result">
+                    <div class="model-result-title">버잼 2.5</div>
+                    <div class="model-result-counts">
+                        🥳⚡️ <span id="bjaem25-yay">0</span> / 🧱🥱 <span id="bjaem25-nay">0</span>
+                    </div>
+                </div>
+                <div class="model-result-item" id="jaem3-result">
+                    <div class="model-result-title">일잼 3</div>
+                    <div class="model-result-counts">
+                        🥳⚡️ <span id="jaem3-yay">0</span> / 🧱🥱 <span id="jaem3-nay">0</span>
+                    </div>
+                </div>
+                <div class="model-result-item" id="bjaem3-result">
+                    <div class="model-result-title">버잼 3</div>
+                    <div class="model-result-counts">
+                        🥳⚡️ <span id="bjaem3-yay">0</span> / 🧱🥱 <span id="bjaem3-nay">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 시간대별 분석 (토글) -->
         <div class="analysis-section">
-            <h3>시간대별 분석</h3>
-            <div class="period-grid">
-                <div class="period-item">
-                    <div class="period-title">🌃 새벽 (0-6시)</div>
-                    <div class="period-counts">🥳⚡️ <span id="p1-yay">0</span> / 🧱🥱 <span id="p1-nay">0</span></div>
-                </div>
-                <div class="period-item">
-                    <div class="period-title">🌄️ 아침 (6-12시)</div>
-                    <div class="period-counts">🥳⚡️ <span id="p2-yay">0</span> / 🧱🥱 <span id="p2-nay">0</span></div>
-                </div>
-                <div class="period-item">
-                    <div class="period-title"> 🌆 낮 (12-18시)</div>
-                    <div class="period-counts">🥳⚡️ <span id="p3-yay">0</span> / 🧱🥱 <span id="p3-nay">0</span></div>
-                </div>
-                <div class="period-item">
-                    <div class="period-title">🌇️ 저녁 (18-24시)</div>
-                    <div class="period-counts">🥳⚡️ <span id="p4-yay">0</span> / 🧱🥱 <span id="p4-nay">0</span></div>
+            <button id="toggle-time-analysis" class="toggle-btn">
+                시간대별 분석 <span id="time-toggle-icon">▼</span>
+            </button>
+            <div id="time-analysis-content" class="toggle-content" style="display: none;">
+                <div class="period-grid">
+                    <div class="period-item">
+                        <div class="period-title">🌃 새벽 (0-6시)</div>
+                        <div class="period-counts">🥳⚡️ <span id="p1-yay">0</span> / 🧱🥱 <span id="p1-nay">0</span></div>
+                    </div>
+                    <div class="period-item">
+                        <div class="period-title">🌄️ 아침 (6-12시)</div>
+                        <div class="period-counts">🥳⚡️ <span id="p2-yay">0</span> / 🧱🥱 <span id="p2-nay">0</span></div>
+                    </div>
+                    <div class="period-item">
+                        <div class="period-title">🌆 낮 (12-18시)</div>
+                        <div class="period-counts">🥳⚡️ <span id="p3-yay">0</span> / 🧱🥱 <span id="p3-nay">0</span></div>
+                    </div>
+                    <div class="period-item">
+                        <div class="period-title">🌇️ 저녁 (18-24시)</div>
+                        <div class="period-counts">🥳⚡️ <span id="p4-yay">0</span> / 🧱🥱 <span id="p4-nay">0</span></div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -79,20 +134,17 @@
       appId: "1:124776565959:web:211d703be845341c5642e2",
       measurementId: "G-3R9E4MB4N8"
       };
-
-
       // Firebase 초기화
       firebase.initializeApp(firebaseConfig);
     </script>
 
-<script src="script.js"></script>
+    <script src="script.js"></script>
 
-<script>
-  document.addEventListener('contextmenu', function(event) {
-    // 그냥, 조용히, 막는다.
-    event.preventDefault();
-  });
-</script>
+    <script>
+      document.addEventListener('contextmenu', function(event) {
+        event.preventDefault();
+      });
+    </script>
 
 </body>
 </html>

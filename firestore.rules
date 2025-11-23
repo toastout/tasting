@@ -2,18 +2,22 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-
-    // This rule allows anyone with your Firestore database reference to view, edit,
-    // and delete all data in your Firestore database. It is useful for getting
-    // started, but it is configured to expire after 30 days because it
-    // leaves your app open to attackers. At that time, all client
-    // requests to your Firestore database will be denied.
-    //
-    // Make sure to write security rules for your app before that time, or else
-    // all client requests to your Firestore database will be denied until you Update
-    // your rules
+    
+    // votes 컬렉션: 읽기는 모두 허용, 쓰기는 Cloud Functions만 허용
+    match /votes/{document=**} {
+      allow read: if true;
+      allow write: if false; // 오직 서버(Functions)만 쓰기 가능
+    }
+    
+    // archives 컬렉션: 읽기만 허용
+    match /archives/{document=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+    
+    // 기타 컬렉션: 모든 접근 차단
     match /{document=**} {
-      allow read, write: if request.time < timestamp.date(2025, 11, 14);
+      allow read, write: if false;
     }
   }
 }
